@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Summarizer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #FB923C, #764ba2);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #FB923C;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: none;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+        }
+
+        .output-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f7f7f7;
+            border-radius: 8px;
+            min-height: 80px;
+        }
+
+        .label {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: -20px;
+            font-size: 12px;
+            margin-left: 50px;
+            color: #FB923C;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🧠 AI Text Summarizer</h1>
+        <h3>Using Hugging-Face Transformer</h3>
+
+        <div class="label">Enter Text</div>
+        <textarea id="inputText" placeholder="Paste your long text here..."></textarea>
+
+        <button class="btn" onclick="summarize()">Summarize</button>
+
+        <div class="label">Summary</div>
+        <div class="output-box" id="outputText">
+            Your summary will appear here...
+        </div>
+    </div>
+
+    <script>
+        async function summarize() {
+            const input = document.getElementById("inputText").value;
+            const outputBox = document.getElementById("outputText");
+
+            if (!input) {
+                outputBox.innerHTML = "⚠️ Please enter some text!";
+                return;
+            }
+
+            outputBox.innerHTML = "⏳ Generating summary...";
+
+            try {
+                // Change URL to your backend API
+                const response = await fetch("/summarize/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({  dialogue: input })
+                });
+
+                const data = await response.json();
+                outputBox.innerHTML = data.summary;
+
+            } catch (error) {
+                outputBox.innerHTML = "❌ Error connecting to backend!";
+            }
+        }
+    </script>
+
+</body>
+</html>
